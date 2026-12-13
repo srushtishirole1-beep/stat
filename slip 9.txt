@@ -1,0 +1,36 @@
+import matplotlib.pyplot as plt
+
+city = ['Delhi', 'Mumbai', 'Bengaluru', 'Chennai', 'Pune']
+population = [30.3, 20.4, 12.3, 11.0, 7.4]
+
+plt.barh(city, population)
+plt.xlabel('Population (millions)')
+plt.ylabel('City')
+plt.title('Population of Indian Cities')
+plt.show()
+
+import numpy as np
+from scipy import stats
+
+age = [21, 23, 22, 25, 24, 22, 30, 28, 22, 26, 27, 35]
+
+mean = np.mean(age)
+median = np.median(age)
+mode = stats.mode(age, keepdims=True).mode[0]
+q1 = np.percentile(age, 25)
+q3 = np.percentile(age, 75)
+sd = np.std(age)
+
+print("Mean:", mean)
+print("Median:", median)
+print("Mode:", mode)
+print("Q1:", q1)
+print("Q3:", q3)
+print("Range:", np.ptp(age))
+print("Variance:", np.var(age))
+print("SD:", sd)
+print("CV:", sd / mean * 100)
+print("IQR:", q3 - q1)
+print("Karl Pearson Skewness:", 3 * (mean - mode) / sd)
+print("Scipy Skewness:", stats.skew(age))
+print("Kurtosis:", stats.kurtosis(age))

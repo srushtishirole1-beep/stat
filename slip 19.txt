@@ -1,0 +1,41 @@
+import matplotlib.pyplot as plt
+
+hours = [2, 4, 6, 8]
+science = [50, 60, 72, 85]
+arts = [45, 58, 65, 70]
+
+plt.scatter(hours, science, label='Science')
+plt.scatter(hours, arts, label='Arts')
+
+plt.xlabel('Study Hours')
+plt.ylabel('Exam Scores')
+plt.title('Study Hours vs Exam Scores')
+plt.legend()
+plt.show()
+
+
+import numpy as np
+from scipy import stats
+
+rain = [5, 8, 12, 40, 120, 300,
+        420, 380, 210, 60, 15, 6]
+
+mean = np.mean(rain)
+median = np.median(rain)
+mode = stats.mode(rain, keepdims=True).mode[0]
+sd = np.std(rain)
+
+print("Mean:", mean)
+print("Median:", median)
+print("Mode:", mode)
+print("Q1:", np.percentile(rain, 25))
+print("Q2:", np.percentile(rain, 50))
+print("Q3:", np.percentile(rain, 75))
+print("Range:", np.ptp(rain))
+print("Variance:", np.var(rain))
+print("SD:", sd)
+print("CV:", sd/mean*100)
+print("IQR:", np.percentile(rain,75)-np.percentile(rain,25))
+print("Karl Pearson:", 3*(mean-mode)/sd)
+print("Scipy Skewness:", stats.skew(rain))
+print("Kurtosis:", stats.kurtosis(rain))

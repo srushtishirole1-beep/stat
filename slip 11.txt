@@ -1,0 +1,48 @@
+import matplotlib.pyplot as plt
+
+mode = ['Bus', 'Train', 'Bike', 'Walk']
+count = [40, 30, 20, 10]
+
+plt.subplot(1, 2, 1)
+plt.pie(count, labels=mode, autopct='%1.1f%%')
+plt.title('Travel Modes')
+
+plt.subplot(1, 2, 2)
+plt.bar(mode, count)
+plt.title('Travel Modes')
+plt.xlabel('Mode')
+plt.ylabel('Commuters')
+
+plt.tight_layout()
+plt.show()
+
+
+import numpy as np
+
+classes = [(10,20), (20,30), (30,40), (40,50), (50,60)]
+f = np.array([4, 10, 16, 12, 8])
+
+mid = np.array([15, 25, 35, 45, 55])
+N = sum(f)
+mean = sum(f * mid) / N
+
+cf = np.cumsum(f)
+median_class = np.where(cf >= N/2)[0][0]
+
+L = classes[median_class][0]
+cf_prev = cf[median_class-1] if median_class > 0 else 0
+fm = f[median_class]
+
+median = L + ((N/2 - cf_prev) / fm) * 10
+
+modal_class = np.argmax(f)
+L = classes[modal_class][0]
+f1 = f[modal_class]
+f0 = f[modal_class-1]
+f2 = f[modal_class+1]
+
+mode = L + ((f1-f0)/(2*f1-f0-f2))*10
+
+print("Mean:", mean)
+print("Median:", median)
+print("Mode:", mode)

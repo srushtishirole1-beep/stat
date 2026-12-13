@@ -1,0 +1,41 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+transport = ['Bus', 'Bike', 'Bus', 'Walk', 'Bus',
+             'Bike', 'Train', 'Bus', 'Walk', 'Bike',
+             'Bus', 'Train', 'Bus', 'Walk', 'Bike']
+
+freq = pd.Series(transport).value_counts()
+
+print(freq)
+
+plt.pie(freq.values, labels=freq.index,
+        autopct='%1.1f%%')
+plt.title('Transport Distribution')
+plt.show()
+
+import numpy as np
+from scipy import stats
+
+x = [6.5, 7.0, 7.2, 7.5, 7.5, 8.0,
+     8.2, 8.5, 8.5, 8.5, 9.0]
+
+mean = np.mean(x)
+median = np.median(x)
+mode = stats.mode(x, keepdims=True).mode[0]
+sd = np.std(x)
+
+print("Mean:", mean)
+print("Median:", median)
+print("Mode:", mode)
+print("Q1:", np.percentile(x,25))
+print("Q2:", np.percentile(x,50))
+print("Q3:", np.percentile(x,75))
+print("Range:", np.ptp(x))
+print("Variance:", np.var(x))
+print("SD:", sd)
+print("CV:", sd/mean*100)
+print("IQR:", np.percentile(x,75)-np.percentile(x,25))
+print("Karl Pearson:", 3*(mean-mode)/sd)
+print("Scipy Skewness:", stats.skew(x))
+print("Kurtosis:", stats.kurtosis(x))

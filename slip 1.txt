@@ -1,0 +1,72 @@
+import matplotlib.pyplot as plt
+
+department = ['Statistics', 'Maths', 'CS', 'Physics', 'Chemistry']
+students = [45, 38, 60, 30, 25]
+
+plt.bar(department, students)
+
+plt.xlabel('Department')
+plt.ylabel('Number of Students')
+plt.title('Student Distribution Across Departments')
+plt.show()
+
+
+import numpy as np
+from scipy import stats
+
+data = np.array([12,15,15,18,20,22,25,25,25,30,32,35])
+
+mean = np.mean(data)
+median = np.median(data)
+mode = stats.mode(data, keepdims=False).mode
+
+q1, q2, q3 = np.percentile(data, [25,50,75])
+
+sd = np.std(data)
+variance = np.var(data)
+
+print("Mean:", mean)
+print("Median:", median)
+print("Mode:", mode)
+print("Quartiles:", q1, q2, q3)
+print("Range:", np.ptp(data))
+print("Variance:", variance)
+print("Standard Deviation:", sd)
+print("CV:", (sd/mean)*100)
+print("IQR:", q3-q1)
+print("Karl Pearson Skewness:", 3*(mean-mode)/sd)
+print("Skewness:", stats.skew(data))
+print("Kurtosis:", stats.kurtosis(data))
+
+scipy.stats for mode, skewness and kurtosis.
+
+
+(b) One-sample t-test
+Given:
+- Population mean \(\mu=1000\)
+- Sample size \(n=10\)
+- Significance level = 5%
+- Critical value = ±2.262
+Sample observations:
+
+985, 1010, 990, 1005, 1020, 975, 995, 1000, 1015, 980
+
+Sample mean:
+\[
+\bar X=\frac{\Sigma X}{n}
+\]
+
+Sample standard deviation:
+\[
+s=\sqrt{\frac{\Sigma(X-\bar X)^2}{n-1}}
+\]
+
+One-sample t-test:
+\[
+t=\frac{\bar X-\mu}{s/\sqrt n}
+\]
+
+Degree of freedom:
+\[
+df=n-1
+\]

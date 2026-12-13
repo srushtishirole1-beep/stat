@@ -1,0 +1,26 @@
+import matplotlib.pyplot as plt
+
+channel = ['Search', 'Social', 'Direct', 'Email']
+share = [50, 25, 15, 10]
+
+plt.pie(share, labels=channel, autopct='%1.1f%%',
+        wedgeprops={'width': 0.4})
+
+plt.title('Website Traffic Donut Chart')
+plt.show()
+
+import numpy as np
+from scipy import stats
+
+x = [5, 6, 6, 7, 8, 8, 9, 12, 20, 45]
+
+mean = np.mean(x)
+mode = stats.mode(x, keepdims=True).mode[0]
+sd = np.std(x)
+
+print("Mean:", mean)
+print("Median:", np.median(x))
+print("Mode:", mode)
+print("Karl Pearson Skewness:", 3*(mean-mode)/sd)
+print("Scipy Skewness:", stats.skew(x))
+print("Kurtosis:", stats.kurtosis(x))

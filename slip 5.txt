@@ -1,0 +1,38 @@
+import matplotlib.pyplot as plt
+
+maths = [45, 50, 55, 60, 65, 70, 95]
+stats = [40, 48, 52, 58, 62, 66, 70]
+python = [55, 60, 62, 65, 68, 72, 75]
+
+plt.boxplot([maths, stats, python],
+            labels=['Maths', 'Statistics', 'Python'])
+
+plt.ylabel('Marks')
+plt.title('Comparative Box Plot')
+plt.show()
+
+import numpy as np
+from scipy import stats
+
+steps = [4, 6, 7, 7, 8, 9, 9, 9, 10, 12, 13]
+
+mean = np.mean(steps)
+median = np.median(steps)
+mode = stats.mode(steps, keepdims=True).mode[0]
+q1 = np.percentile(steps, 25)
+q3 = np.percentile(steps, 75)
+sd = np.std(steps)
+
+print("Mean:", mean)
+print("Median:", median)
+print("Mode:", mode)
+print("Q1:", q1)
+print("Q3:", q3)
+print("Range:", np.ptp(steps))
+print("Variance:", np.var(steps))
+print("SD:", sd)
+print("CV:", sd / mean * 100)
+print("IQR:", q3 - q1)
+print("Karl Pearson Skewness:", 3 * (mean - mode) / sd)
+print("Scipy Skewness:", stats.skew(steps))
+print("Kurtosis:", stats.kurtosis(steps))

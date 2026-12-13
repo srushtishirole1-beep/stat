@@ -1,0 +1,27 @@
+import matplotlib.pyplot as plt
+
+category = ['Rent', 'Food', 'Transport', 'Education', 'Savings']
+expense = [12000, 8000, 3000, 5000, 4000]
+
+explode = [0.1, 0, 0, 0, 0]
+
+plt.pie(expense, labels=category, autopct='%1.1f%%',
+        explode=explode, startangle=90)
+
+plt.title('Monthly Household Expenditure')
+plt.show()
+
+
+import numpy as np
+
+height = [150, 152, 155, 158, 160, 160, 163, 165, 168, 170]
+
+mean = np.mean(height)
+q1 = np.percentile(height, 25)
+q3 = np.percentile(height, 75)
+
+print("Range:", np.ptp(height))
+print("Variance:", np.var(height))
+print("Standard Deviation:", np.std(height))
+print("CV:", np.std(height) / mean * 100)
+print("IQR:", q3 - q1)

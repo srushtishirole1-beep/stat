@@ -1,0 +1,29 @@
+import matplotlib.pyplot as plt
+
+year = ['2021', '2022', '2023', '2024']
+boys = [40, 45, 50, 48]
+girls = [35, 42, 55, 60]
+
+plt.bar(year, boys, label='Boys')
+plt.bar(year, girls, bottom=boys, label='Girls')
+
+plt.xlabel('Year')
+plt.ylabel('Enrolment')
+plt.title('Student Enrolment')
+plt.legend()
+plt.show()
+
+import numpy as np
+
+time = [5, 8, 6, 12, 7, 9, 6, 15, 10, 7, 6]
+
+mean = np.mean(time)
+q1 = np.percentile(time, 25)
+q3 = np.percentile(time, 75)
+sd = np.std(time)
+
+print("Range:", np.ptp(time))
+print("Variance:", np.var(time))
+print("SD:", sd)
+print("CV:", sd / mean * 100)
+print("IQR:", q3 - q1)

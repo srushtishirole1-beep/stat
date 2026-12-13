@@ -1,0 +1,29 @@
+import matplotlib.pyplot as plt
+
+marks = [23, 35, 41, 45, 48, 52, 55, 56, 58, 60,
+         62, 64, 65, 68, 70, 72, 75, 78, 85, 92]
+
+bins = [20, 40, 60, 80, 100]
+
+plt.hist(marks, bins=bins, edgecolor='black')
+plt.xlabel('Marks')
+plt.ylabel('Frequency')
+plt.title('Histogram of Marks')
+plt.show()
+
+import numpy as np
+from scipy import stats
+
+salary = [20, 22, 22, 25, 28, 30, 35, 45, 60, 90]
+
+mean = np.mean(salary)
+median = np.median(salary)
+mode = stats.mode(salary, keepdims=True).mode[0]
+sd = np.std(salary)
+
+print("Mean:", mean)
+print("Median:", median)
+print("Mode:", mode)
+print("Karl Pearson Skewness:", 3 * (mean - mode) / sd)
+print("Scipy Skewness:", stats.skew(salary))
+print("Kurtosis:", stats.kurtosis(salary))

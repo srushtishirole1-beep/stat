@@ -1,0 +1,24 @@
+import matplotlib.pyplot as plt
+
+month = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']
+rainfall = [210, 340, 290, 180, 60, 15]
+
+plt.plot(month, rainfall, marker='o')
+plt.xlabel('Month')
+plt.ylabel('Rainfall (mm)')
+plt.title('Monthly Rainfall Trend')
+plt.grid()
+plt.show()
+
+
+import numpy as np
+from scipy import stats
+
+marks = [45, 52, 48, 60, 55, 52, 70, 65, 52, 58, 62, 49]
+
+print("Mean:", np.mean(marks))
+print("Median:", np.median(marks))
+print("Mode:", stats.mode(marks, keepdims=True).mode[0])
+print("Q1:", np.percentile(marks, 25))
+print("Q2:", np.percentile(marks, 50))
+print("Q3:", np.percentile(marks, 75))

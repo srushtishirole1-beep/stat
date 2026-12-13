@@ -1,0 +1,36 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+blood = ['A', 'B', 'O', 'O', 'AB',
+         'A', 'O', 'B', 'O', 'A',
+         'A', 'O', 'B', 'O', 'AB',
+         'A', 'O', 'O', 'B', 'A']
+
+df = pd.DataFrame({'Blood Group': blood})
+
+freq = df['Blood Group'].value_counts()
+
+print(freq)
+
+freq.plot(kind='bar')
+plt.xlabel('Blood Group')
+plt.ylabel('Frequency')
+plt.title('Blood Group Distribution')
+plt.show()
+
+import numpy as np
+from scipy import stats
+
+x = [1, 2, 2, 3, 3, 3, 4, 4, 5, 8]
+
+mean = np.mean(x)
+median = np.median(x)
+mode = stats.mode(x, keepdims=True).mode[0]
+sd = np.std(x)
+
+print("Mean:", mean)
+print("Median:", median)
+print("Mode:", mode)
+print("Karl Pearson Skewness:", 3*(mean-mode)/sd)
+print("Scipy Skewness:", stats.skew(x))
+print("Kurtosis:", stats.kurtosis(x))

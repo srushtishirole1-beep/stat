@@ -1,0 +1,37 @@
+import matplotlib.pyplot as plt
+
+year = [2019, 2020, 2021, 2022, 2023, 2024]
+users = [10, 14, 19, 27, 35, 48]
+
+plt.fill_between(year, users, alpha=0.5)
+plt.plot(year, users, marker='o')
+
+plt.xlabel('Year')
+plt.ylabel('Users (000)')
+plt.title('Platform User Growth')
+plt.show()
+
+import numpy as np
+from scipy import stats
+
+x = [68, 72, 70, 75, 72, 80, 78, 72, 74, 69, 76, 73]
+
+mean = np.mean(x)
+median = np.median(x)
+mode = stats.mode(x, keepdims=True).mode[0]
+sd = np.std(x)
+
+print("Mean:", mean)
+print("Median:", median)
+print("Mode:", mode)
+print("Q1:", np.percentile(x, 25))
+print("Q2:", np.percentile(x, 50))
+print("Q3:", np.percentile(x, 75))
+print("Range:", np.ptp(x))
+print("Variance:", np.var(x))
+print("SD:", sd)
+print("CV:", sd/mean*100)
+print("IQR:", np.percentile(x,75)-np.percentile(x,25))
+print("Karl Pearson:", 3*(mean-mode)/sd)
+print("Scipy Skewness:", stats.skew(x))
+print("Kurtosis:", stats.kurtosis(x))

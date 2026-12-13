@@ -1,0 +1,39 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+month = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6']
+
+savings = np.array([2000, 2500, 1800,
+                    3000, 2700, 3200])
+
+cumulative = np.cumsum(savings)
+
+print("Cumulative Savings:", cumulative)
+
+plt.plot(month, savings, marker='o',
+         label='Monthly Savings')
+
+plt.plot(month, cumulative, marker='o',
+         label='Cumulative Savings')
+
+plt.xlabel('Month')
+plt.ylabel('Savings (₹)')
+plt.title('Monthly and Cumulative Savings')
+plt.legend()
+plt.grid()
+plt.show()
+
+
+import numpy as np
+
+x = [100, 105, 98, 110, 102,
+     108, 95, 112, 104, 106]
+
+mean = np.mean(x)
+sd = np.std(x)
+
+print("Range:", np.ptp(x))
+print("Variance:", np.var(x))
+print("SD:", sd)
+print("CV:", sd/mean*100)
+print("IQR:", np.percentile(x,75)-np.percentile(x,25))

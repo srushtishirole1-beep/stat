@@ -1,0 +1,40 @@
+import matplotlib.pyplot as plt
+
+mid = [5, 15, 25, 35, 45]
+f = [3, 8, 14, 10, 5]
+
+mid = [0] + mid + [50]
+f = [0] + f + [0]
+
+plt.plot(mid, f, marker='o')
+plt.xlabel('Class Midpoints')
+plt.ylabel('Frequency')
+plt.title('Frequency Polygon')
+plt.grid()
+plt.show()
+
+import numpy as np
+from scipy import stats
+
+x = [8.5, 9.0, 9.5, 9.0, 10.0,
+     10.5, 9.0, 11.0, 9.5, 10.0]
+
+mean = np.mean(x)
+median = np.median(x)
+mode = stats.mode(x, keepdims=True).mode[0]
+sd = np.std(x)
+
+print("Mean:", mean)
+print("Median:", median)
+print("Mode:", mode)
+print("Q1:", np.percentile(x, 25))
+print("Q2:", np.percentile(x, 50))
+print("Q3:", np.percentile(x, 75))
+print("Range:", np.ptp(x))
+print("Variance:", np.var(x))
+print("SD:", sd)
+print("CV:", sd/mean*100)
+print("IQR:", np.percentile(x,75)-np.percentile(x,25))
+print("Karl Pearson:", 3*(mean-mode)/sd)
+print("Scipy Skewness:", stats.skew(x))
+print("Kurtosis:", stats.kurtosis(x))

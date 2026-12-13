@@ -1,0 +1,34 @@
+import matplotlib.pyplot as plt
+import numpy as np
+
+quarters = ['Q1', 'Q2', 'Q3', 'Q4']
+
+A = [20, 25, 30, 35]
+B = [15, 22, 28, 26]
+C = [10, 12, 18, 24]
+
+x = np.arange(len(quarters))
+width = 0.25
+
+plt.bar(x - width, A, width, label='Product A')
+plt.bar(x, B, width, label='Product B')
+plt.bar(x + width, C, width, label='Product C')
+
+plt.xticks(x, quarters)
+plt.xlabel('Quarter')
+plt.ylabel('Sales')
+plt.title('Quarterly Sales')
+plt.legend()
+plt.show()
+
+import numpy as np
+from scipy import stats
+
+temp = [28, 30, 31, 29, 33, 35, 30, 32, 30, 34]
+
+print("Mean:", np.mean(temp))
+print("Median:", np.median(temp))
+print("Mode:", stats.mode(temp, keepdims=True).mode[0])
+print("Q1:", np.percentile(temp, 25))
+print("Q2:", np.percentile(temp, 50))
+print("Q3:", np.percentile(temp, 75))

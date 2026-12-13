@@ -1,0 +1,40 @@
+import matplotlib.pyplot as plt
+
+language = ['Python', 'Java', 'C++', 'R', 'JavaScript']
+share = [35, 25, 15, 10, 15]
+
+bars = plt.bar(language, share)
+
+plt.bar_label(bars)
+
+plt.xlabel('Programming Language')
+plt.ylabel('Users / Share (%)')
+plt.title('Programming Language Popularity')
+plt.show()
+
+
+import numpy as np
+from scipy import stats
+
+x = [120, 125, 130, 125, 140, 135,
+     150, 125, 200, 128, 132]
+
+mean = np.mean(x)
+median = np.median(x)
+mode = stats.mode(x, keepdims=True).mode[0]
+sd = np.std(x)
+
+print("Mean:", mean)
+print("Median:", median)
+print("Mode:", mode)
+print("Q1:", np.percentile(x,25))
+print("Q2:", np.percentile(x,50))
+print("Q3:", np.percentile(x,75))
+print("Range:", np.ptp(x))
+print("Variance:", np.var(x))
+print("SD:", sd)
+print("CV:", sd/mean*100)
+print("IQR:", np.percentile(x,75)-np.percentile(x,25))
+print("Karl Pearson:", 3*(mean-mode)/sd)
+print("Scipy Skewness:", stats.skew(x))
+print("Kurtosis:", stats.kurtosis(x))

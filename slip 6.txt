@@ -1,0 +1,27 @@
+import matplotlib.pyplot as plt
+
+height = [150, 155, 160, 165, 170, 175, 180]
+weight = [50, 54, 58, 63, 68, 74, 80]
+
+plt.scatter(height, weight)
+plt.xlabel('Height (cm)')
+plt.ylabel('Weight (kg)')
+plt.title('Height versus Weight')
+plt.show()
+
+
+import numpy as np
+
+mid = np.array([5, 15, 25, 35, 45])
+f = np.array([5, 12, 20, 8, 5])
+
+N = np.sum(f)
+
+mean = np.sum(f * mid) / N
+variance = np.sum(f * (mid - mean)**2) / N
+sd = np.sqrt(variance)
+cv = (sd / mean) * 100
+
+print("Mean:", mean)
+print("Standard Deviation:", sd)
+print("Coefficient of Variation:", cv)

@@ -1,0 +1,31 @@
+import matplotlib.pyplot as plt
+
+upper = [10, 20, 30, 40, 50]
+f = [4, 9, 15, 8, 4]
+
+cf = []
+total = 0
+
+for i in f:
+    total += i
+    cf.append(total)
+
+plt.plot(upper, cf, marker='o')
+plt.xlabel('Upper Class Boundary')
+plt.ylabel('Cumulative Frequency')
+plt.title('Less Than Ogive')
+plt.grid()
+plt.show()
+
+import numpy as np
+from scipy import stats
+
+price = [120, 135, 150, 120, 160,
+         140, 135, 120, 155, 145]
+
+print("Mean:", np.mean(price))
+print("Median:", np.median(price))
+print("Mode:", stats.mode(price, keepdims=True).mode[0])
+print("Q1:", np.percentile(price, 25))
+print("Q2:", np.percentile(price, 50))
+print("Q3:", np.percentile(price, 75))
